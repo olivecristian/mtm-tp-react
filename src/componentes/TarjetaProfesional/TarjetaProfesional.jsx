@@ -18,30 +18,32 @@ function TarjetaProfesional({
         alt={nombre}
       />
 
-      <h3 className={styles.nombre}>{nombre}</h3>
+      <div className={styles.contenido}>
+        <h3 className={styles.nombre}>{nombre}</h3>
 
-      <p className={styles.orientacion}>
-        {orientacion}
-      </p>
+        <p className={styles.orientacion}>
+          {orientacion}
+        </p>
 
-      <p className={styles.especialidades}>
-        {especialidades.join(' · ')}
-      </p>
+        <p className={styles.especialidades}>
+          {especialidades.join(' · ')}
+        </p>
 
-      <p className={styles.modalidades}>
-        {modalidades.join(' · ')}
-      </p>
+        <p className={styles.modalidades}>
+          {modalidades.join(' · ')}
+        </p>
 
-      <p className={styles.descripcion}>
-        {descripcionCorta}
-      </p>
-      <Link
-        to={`/profesional/${id}`}
-        className={styles.boton}
-      >
-        Ver perfil
-      </Link>
+        <p className={styles.descripcion}>
+          {descripcionCorta}
+        </p>
 
+        <Link
+          to={`/profesional/${id}`}
+          className={styles.boton}
+        >
+          Ver perfil
+        </Link>
+      </div>
     </article>
   )
 }

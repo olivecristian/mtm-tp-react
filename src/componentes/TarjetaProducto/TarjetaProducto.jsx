@@ -15,7 +15,9 @@ function TarjetaProducto({
   const [cantidad, setCantidad] = useState(0);
 
   const incrementar = () => {
-    setCantidad(cantidad + 1)
+    if (cantidad < stock) {
+      setCantidad(cantidad + 1)
+    }
   }
 
   const decrementar = () => {
@@ -40,19 +42,29 @@ function TarjetaProducto({
 
       <p className={styles.precio}>${precio}</p>
 
-      <div>
-        <button onClick={decrementar}>-</button>
-        <span>{cantidad}</span>
-        <button onClick={incrementar}>+</button>
+      <div className={styles.filaSuperior}>
+        <div className={styles.contador}>
+          <button onClick={decrementar}>-</button>
+
+          <span>{cantidad}</span>
+
+          <button onClick={incrementar}>+</button>
+        </div>
+
+        <Link
+          to={`/producto/${id}`}
+          className={styles.botonDetalle}
+        >
+          Ver detalle
+        </Link>
       </div>
 
-      <button onClick={manejarCompra}>
+      <button
+        className={styles.botonComprar}
+        onClick={manejarCompra}
+      >
         Comprar
       </button>
-      
-      <Link to={`/producto/${id}`}>
-        Ver detalle
-      </Link>
 
     </article>
   )

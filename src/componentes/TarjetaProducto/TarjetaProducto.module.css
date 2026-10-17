@@ -19,3 +19,63 @@
 .precio {
   font-weight: bold;
 }
+
+.filaSuperior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+}
+
+.contador button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #c9bba7;
+  border-radius: 6px;
+  background-color: #fffaf2;
+  cursor: pointer;
+}
+
+.contador span {
+  min-width: 24px;
+  text-align: center;
+}
+
+.botonComprar {
+  width: 100%;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #6f8f7a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.botonComprar:hover {
+  background-color: #5f7d69;
+}
+
+.botonDetalle {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #6f8f7a;
+  background-color: transparent;
+  color: #5f7d69;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.botonDetalle:hover {
+  background-color: #e8efe9;
+}
