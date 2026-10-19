@@ -17,18 +17,24 @@ function App() {
           path="/"
           element={
             <>
-              <section>
-                <h2>Encontrá un profesional</h2>
-                <p>
+              <section className="seccion">
+                <h2 className="tituloSeccion">
+                  Encontrá un profesional
+                </h2>
+
+                <p className="descripcionSeccion">
                   Conocé a los profesionales disponibles y encontrá con quién te gustaría comenzar.
                 </p>
 
                 <ProfesionalesContainer />
               </section>
 
-              <section>
-                <h2>Recursos para tu proceso</h2>
-                <p>
+              <section className="seccion">
+                <h2 className="tituloSeccion">
+                  Recursos para tu proceso
+                </h2>
+                
+                <p className="descripcionSeccion">
                   Guías, audios, talleres y herramientas creadas por profesionales.
                 </p>
 

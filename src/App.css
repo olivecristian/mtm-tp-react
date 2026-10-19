@@ -11,3 +11,19 @@
   gap: 24px;
   padding: 32px;
 }
+
+.seccion {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.tituloSeccion {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.descripcionSeccion {
+  color: #5f675f;
+  margin-bottom: 24px;
+}

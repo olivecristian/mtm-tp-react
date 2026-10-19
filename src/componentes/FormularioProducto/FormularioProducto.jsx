@@ -1,16 +1,24 @@
+import styles from './FormularioProducto.module.css'
+
 function FormularioProducto({
   datosForm,
   manejarCambio,
   manejarEnvio
 }) {
   return (
-    <form onSubmit={manejarEnvio}>
-      <h3>Agregar producto o servicio</h3>
+    <form
+      className={styles.formulario}
+      onSubmit={manejarEnvio}
+    >
+      <h3 className={styles.titulo}>
+        Agregar producto o servicio
+      </h3>
 
-      <div>
-        <label>Nombre:</label>
+      <div className={styles.campo}>
+        <label htmlFor="nombre">Nombre:</label>
 
         <input
+          id="nombre"
           type="text"
           name="nombre"
           value={datosForm.nombre}
@@ -18,10 +26,11 @@ function FormularioProducto({
         />
       </div>
 
-      <div>
-        <label>Precio:</label>
+      <div className={styles.campo}>
+        <label htmlFor="precio">Precio:</label>
 
         <input
+          id="precio"
           type="number"
           name="precio"
           value={datosForm.precio}
@@ -29,10 +38,11 @@ function FormularioProducto({
         />
       </div>
 
-      <div>
-        <label>Stock:</label>
+      <div className={styles.campo}>
+        <label htmlFor="stock">Stock:</label>
 
         <input
+          id="stock"
           type="number"
           name="stock"
           value={datosForm.stock}
@@ -40,17 +50,23 @@ function FormularioProducto({
         />
       </div>
 
-      <div>
-        <label>Descripción:</label>
+      <div className={styles.campo}>
+        <label htmlFor="descripcion">
+          Descripción:
+        </label>
 
         <textarea
+          id="descripcion"
           name="descripcion"
           value={datosForm.descripcion}
           onChange={manejarCambio}
         />
       </div>
 
-      <button type="submit">
+      <button
+        className={styles.boton}
+        type="submit"
+      >
         Guardar producto
       </button>
     </form>

@@ -1,0 +1,67 @@
+.formulario {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+
+  background-color: #fffaf2;
+  border: 1px solid #d8cdbd;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+  padding: 10px 12px;
+  border: 1px solid #c9bba7;
+  border-radius: 8px;
+
+  font: inherit;
+  background-color: white;
+}
+
+.campo textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: 2px solid #6f8f7a;
+  outline-offset: 2px;
+}
+
+.boton {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+
+  background-color: #6f8f7a;
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.boton:hover {
+  background-color: #5f7d69;
+}
