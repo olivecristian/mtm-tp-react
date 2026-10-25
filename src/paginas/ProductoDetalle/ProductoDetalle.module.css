@@ -1,40 +1,125 @@
 .detalle {
-  max-width: 900px;
+  width: calc(100% - 32px);
+  max-width: 1000px;
   margin: 40px auto;
   padding: 24px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+
+  background-color: #fffaf2;
+  border: 1px solid #d8cdbd;
+  border-radius: 12px;
+}
+
+.imagenContenedor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .imagen {
   width: 100%;
-  max-width: 600px;
-  height: 350px;
+  max-width: 500px;
+  height: 360px;
   object-fit: cover;
   border-radius: 12px;
-  margin: 0 auto 24px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .titulo {
-  margin-bottom: 8px;
+  margin: 0;
+  font-size: 2rem;
 }
 
 .precio {
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   font-weight: bold;
-  margin-bottom: 16px;
+  margin: 0;
 }
 
 .descripcion {
   line-height: 1.6;
-  margin-bottom: 16px;
+  margin: 0;
+}
+
+.stock {
+  color: #657067;
+  margin: 0;
 }
 
 .selector {
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.selector label {
+  font-weight: 600;
+}
+
+.selector select {
+  padding: 10px 12px;
+  border: 1px solid #c9bba7;
+  border-radius: 8px;
+  background-color: white;
+  font: inherit;
 }
 
 .contador {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 16px 0;
+}
+
+.contador button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #c9bba7;
+  border-radius: 6px;
+  background-color: #fffaf2;
+  cursor: pointer;
+}
+
+.contador span {
+  min-width: 24px;
+  text-align: center;
+}
+
+.botonComprar {
+  margin-top: 6px;
+  padding: 12px 18px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: #6f8f7a;
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.botonComprar:hover {
+  background-color: #5f7d69;
+}
+
+@media (max-width: 768px) {
+  .detalle {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 24px 16px;
+  }
+
+  .imagen {
+    height: auto;
+  }
 }

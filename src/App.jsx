@@ -1,50 +1,23 @@
 import './App.css'
-import Layout from './componentes/Layout/Layout'
-import ProductosContainer from './componentes/ProductosContainer/ProductosContainer'
-import ProfesionalesContainer from './componentes/ProfesionalesContainer/ProfesionalesContainer'
 import { Routes, Route } from 'react-router-dom'
+
+import Layout from './componentes/Layout/Layout'
+
+import Inicio from './paginas/Inicio/Inicio'
+import Profesionales from './paginas/Profesionales/Profesionales'
+import Recursos from './paginas/Recursos/Recursos'
+import AgregarProducto from './paginas/AgregarProducto/AgregarProducto'
 import ProfesionalDetalle from './paginas/ProfesionalDetalle/ProfesionalDetalle'
 import ProductoDetalle from './paginas/ProductoDetalle/ProductoDetalle'
-import FormularioContainer from './componentes/FormularioContainer/FormularioContainer'
-
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-
-        <Route
-          path="/"
-          element={
-            <>
-              <section className="seccion">
-                <h2 className="tituloSeccion">
-                  Encontrá un profesional
-                </h2>
-
-                <p className="descripcionSeccion">
-                  Conocé a los profesionales disponibles y encontrá con quién te gustaría comenzar.
-                </p>
-
-                <ProfesionalesContainer />
-              </section>
-
-              <section className="seccion">
-                <h2 className="tituloSeccion">
-                  Recursos para tu proceso
-                </h2>
-                
-                <p className="descripcionSeccion">
-                  Guías, audios, talleres y herramientas creadas por profesionales.
-                </p>
-
-                <ProductosContainer />
-
-                <FormularioContainer />
-              </section>
-            </>
-          }
-        />
+        <Route path="/" element={<Inicio />} />
+        <Route path="/profesionales" element={<Profesionales />} />
+        <Route path="/recursos" element={<Recursos />} />
+        <Route path="/agregar-producto" element={<AgregarProducto />} />
 
         <Route
           path="/profesional/:id"
@@ -55,7 +28,6 @@ function App() {
           path="/producto/:id"
           element={<ProductoDetalle />}
         />
-
       </Route>
     </Routes>
   )

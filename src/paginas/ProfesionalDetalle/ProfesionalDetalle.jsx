@@ -46,27 +46,45 @@ function ProfesionalDetalle() {
   }
 
   return (
-    <div className={styles.detalle}>
-      <img 
-        className={styles.imagen}
-        src={profesional.foto} 
-        alt={profesional.nombre} 
-      />
+    <section className={styles.detalle}>
+      <div className={styles.imagenContenedor}>
+        <img
+          className={styles.imagen}
+          src={profesional.foto}
+          alt={profesional.nombre}
+        />
+      </div>
 
-      <h2>{profesional.nombre}</h2>
+      <div className={styles.info}>
+        <h2 className={styles.nombre}>
+          {profesional.nombre}
+        </h2>
 
-      <p>{profesional.orientacion}</p>
+        <p className={styles.orientacion}>
+          {profesional.orientacion}
+        </p>
 
-      <p>{profesional.descripcionCorta}</p>
+        <p className={styles.descripcion}>
+          {profesional.descripcionCorta}
+        </p>
 
-      <p>
-        Especialidades: {profesional.especialidades.join(', ')}
-      </p>
+        <div className={styles.bloque}>
+          <h3>Especialidades</h3>
 
-      <p>
-        Modalidades: {profesional.modalidades.join(', ')}
-      </p>
-    </div>
+          <p>
+            {profesional.especialidades.join(' · ')}
+          </p>
+        </div>
+
+        <div className={styles.bloque}>
+          <h3>Modalidades</h3>
+
+          <p>
+            {profesional.modalidades.join(' · ')}
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }
 

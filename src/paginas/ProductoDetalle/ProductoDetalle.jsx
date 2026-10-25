@@ -78,48 +78,65 @@ function ProductoDetalle() {
 
   return (
     <section className={styles.detalle}>
-      
-      <img
-        className={styles.imagen}
-        src={producto.imagen}
-        alt={producto.nombre}
-      />
-
-      <h2 className={styles.titulo}>{producto.nombre}</h2>
-
-      <p className={styles.precio}>${producto.precio}</p>
-
-      <p className={styles.descripcion}>{producto.descripcion}</p>
-
-      <p>Stock disponible: {producto.stock}</p>
-
-      {producto.requiereTerapeuta && (
-        <div className={styles.selector}>
-          <label htmlFor="terapeuta">Elegí un terapeuta:</label>
-
-          <select
-            id="terapeuta"
-            value={terapeutaSeleccionado}
-            onChange={(e) => setTerapeutaSeleccionado(e.target.value)}
-          >
-            <option value="">Seleccionar</option>
-            <option value="Ana Pérez">Ana Pérez</option>
-            <option value="Martín López">Martín López</option>
-            <option value="Laura Gómez">Laura Gómez</option>
-          </select>
-        </div>
-      )}
-
-      <div className={styles.contador}>
-        <button onClick={decrementar}>-</button>
-        <span>{cantidad}</span>
-        <button onClick={incrementar}>+</button>
+      <div className={styles.imagenContenedor}>
+        <img
+          className={styles.imagen}
+          src={producto.imagen}
+          alt={producto.nombre}
+        />
       </div>
 
-      <button onClick={manejarCompra}>
-        Agregar al carrito
-      </button>
+      <div className={styles.info}>
+        <h2 className={styles.titulo}>
+          {producto.nombre}
+        </h2>
 
+        <p className={styles.precio}>
+          ${producto.precio}
+        </p>
+
+        <p className={styles.descripcion}>
+          {producto.descripcion}
+        </p>
+
+        <p className={styles.stock}>
+          Stock disponible: {producto.stock}
+        </p>
+
+        {producto.requiereTerapeuta && (
+          <div className={styles.selector}>
+            <label htmlFor="terapeuta">
+              Elegí un terapeuta:
+            </label>
+
+            <select
+              id="terapeuta"
+              value={terapeutaSeleccionado}
+              onChange={(e) =>
+                setTerapeutaSeleccionado(e.target.value)
+              }
+            >
+              <option value="">Seleccionar</option>
+              <option value="Ana Pérez">Ana Pérez</option>
+              <option value="Martín López">Martín López</option>
+              <option value="Laura Gómez">Laura Gómez</option>
+            </select>
+          </div>
+        )}
+
+        <div className={styles.contador}>
+          <button onClick={decrementar}>-</button>
+          <span>{cantidad}</span>
+          <button onClick={incrementar}>+</button>
+        </div>
+
+        <button
+          className={styles.botonComprar}
+          onClick={manejarCompra}
+        >
+          Agregar al carrito
+        </button>
+      </div>
     </section>
   )
 }

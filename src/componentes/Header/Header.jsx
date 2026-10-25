@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './Header.module.css'
 
 function Header() {
@@ -10,11 +11,10 @@ function Header() {
       </p>
 
       <nav className={styles.nav}>
-        <a href="#">Inicio</a>
-        <a href="#">Profesionales</a>
-        <a href="#">Cómo funciona</a>
-        <a href="#">Recursos</a>
-        <a href="#">Contacto</a>
+        <Link to="/">Inicio</Link>
+        <Link to="/profesionales">Profesionales</Link>
+        <Link to="/recursos">Recursos</Link>
+        <Link to="/agregar-producto">Agregar producto</Link>
       </nav>
     </header>
   )

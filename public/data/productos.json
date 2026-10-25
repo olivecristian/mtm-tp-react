@@ -7,7 +7,8 @@
     "imagen": "/images/sesion-asincronica.png",
     "tipo": "servicio",
     "descripcion": "Un espacio terapéutico flexible para expresarte mediante audio o texto y recibir una devolución profesional.",
-    "requiereTerapeuta": true
+    "requiereTerapeuta": true,
+    "destacado": true
   },
   {
     "id": 2,
@@ -17,7 +18,8 @@
     "imagen": "/images/pack-sesiones.png",
     "tipo": "servicio",
     "descripcion": "Pack de cuatro sesiones asincrónicas para sostener un proceso con mayor continuidad.",
-    "requiereTerapeuta": true
+    "requiereTerapeuta": true,
+    "destacado": true
   },
   {
     "id": 3,
@@ -27,7 +29,8 @@
     "imagen": "/images/guia-regulacion.png",
     "tipo": "recurso",
     "descripcion": "Guía práctica con ejercicios para reconocer, comprender y regular emociones intensas.",
-    "requiereTerapeuta": false
+    "requiereTerapeuta": false,
+    "destacado": true
   },
   {
     "id": 4,
@@ -37,6 +40,7 @@
     "imagen": "/images/taller-ansiedad.png",
     "tipo": "taller",
     "descripcion": "Taller introductorio con herramientas para comprender y trabajar patrones asociados a la ansiedad.",
-    "requiereTerapeuta": false
+    "requiereTerapeuta": false,
+    "destacado": true
   }
 ]

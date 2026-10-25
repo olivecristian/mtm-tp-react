@@ -27,3 +27,28 @@
   color: #5f675f;
   margin-bottom: 24px;
 }
+
+@media (max-width: 900px) {
+  .productos-grid,
+  .profesionales-grid {
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .productos-grid,
+  .profesionales-grid {
+    grid-template-columns: 1fr;
+    padding: 16px 0;
+    justify-items: center;
+  }
+
+  .seccion {
+    padding: 32px 16px;
+  }
+
+  .tituloSeccion {
+    font-size: 1.6rem;
+  }
+}

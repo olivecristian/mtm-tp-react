@@ -21,3 +21,25 @@
   color: white;
   font-weight: bold;
 }
+
+@media (max-width: 600px) {
+  .header {
+    padding: 20px 16px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .subtitulo {
+    font-size: 0.95rem;
+  }
+
+  .nav {
+    gap: 12px;
+  }
+
+  .nav a {
+    font-size: 0.95rem;
+  }
+}

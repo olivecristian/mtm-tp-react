@@ -9,7 +9,8 @@
     "especialidades": ["Ansiedad", "Vínculos", "Autoestima"],
     "modalidades": ["Videollamada", "Asincrónica"],
     "idiomas": ["Español"],
-    "descripcionCorta": "Trabajo con adultos en procesos vinculados a ansiedad, relaciones y autoestima."
+    "descripcionCorta": "Trabajo con adultos en procesos vinculados a ansiedad, relaciones y autoestima.",
+    "destacado": true
   },
   {
     "id": 2,
@@ -21,7 +22,8 @@
     "especialidades": ["Vínculos", "Duelo", "Angustia"],
     "modalidades": ["Videollamada"],
     "idiomas": ["Español"],
-    "descripcionCorta": "Acompaño procesos de elaboración emocional, vínculos y momentos de crisis."
+    "descripcionCorta": "Acompaño procesos de elaboración emocional, vínculos y momentos de crisis.",
+    "destacado": true
   },
   {
     "id": 3,
@@ -33,6 +35,7 @@
     "especialidades": ["Neurodivergencias", "Ansiedad", "Autoconocimiento"],
     "modalidades": ["Videollamada", "Asincrónica"],
     "idiomas": ["Español", "Inglés"],
-    "descripcionCorta": "Trabajo desde una perspectiva integrativa y centrada en la singularidad de cada persona."
+    "descripcionCorta": "Trabajo desde una perspectiva integrativa y centrada en la singularidad de cada persona.",
+    "destacado": true
   }
 ]
