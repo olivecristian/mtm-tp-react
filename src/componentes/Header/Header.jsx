@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom'
 import styles from './Header.module.css'
+import { useContext } from 'react'
+import { CartContext } from '../../context/CartContext'
 
 function Header() {
+  const { cantidadTotal } = useContext(CartContext)
+
   return (
     <header className={styles.header}>
       <h1>My Therapy Moment</h1>
@@ -15,6 +19,9 @@ function Header() {
         <Link to="/profesionales">Profesionales</Link>
         <Link to="/recursos">Recursos</Link>
         <Link to="/agregar-producto">Agregar producto</Link>
+        <Link to="/carrito">
+          Carrito: {cantidadTotal}
+        </Link>
       </nav>
     </header>
   )

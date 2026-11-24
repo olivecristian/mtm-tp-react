@@ -9,6 +9,7 @@ import Recursos from './paginas/Recursos/Recursos'
 import AgregarProducto from './paginas/AgregarProducto/AgregarProducto'
 import ProfesionalDetalle from './paginas/ProfesionalDetalle/ProfesionalDetalle'
 import ProductoDetalle from './paginas/ProductoDetalle/ProductoDetalle'
+import Carrito from './componentes/Carrito/Carrito'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/profesionales" element={<Profesionales />} />
         <Route path="/recursos" element={<Recursos />} />
         <Route path="/agregar-producto" element={<AgregarProducto />} />
+        <Route path="/carrito" element={<Carrito />} />
 
         <Route
           path="/profesional/:id"

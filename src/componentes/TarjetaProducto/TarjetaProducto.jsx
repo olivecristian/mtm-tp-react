@@ -1,6 +1,7 @@
 import styles from './TarjetaProducto.module.css'
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useContext, useState } from 'react'
+import { CartContext } from '../../context/CartContext'
 
 function TarjetaProducto({
   id,
@@ -13,6 +14,8 @@ function TarjetaProducto({
   requiereTerapeuta
 }) {
   const [cantidad, setCantidad] = useState(0);
+
+  const { agregarProducto } = useContext(CartContext)
 
   const incrementar = () => {
     if (cantidad < stock) {
@@ -27,7 +30,14 @@ function TarjetaProducto({
   }
   
   const manejarCompra = () => {
-    alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito`)
+    agregarProducto({
+      id,
+      nombre,
+      precio,
+      cantidad,
+    })
+
+    alert(`Agregaste ${cantidad} unidad(es) de ${nombre} al carrito`)
   }
 
   return (
