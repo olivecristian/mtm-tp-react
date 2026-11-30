@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useEffect, useState, useContext } from 'react'
+import { useParams, Link } from 'react-router-dom'
+import { CartContext } from '../../context/CartContext'
 import styles from './ProductoDetalle.module.css'
 
 function ProductoDetalle() {
@@ -8,40 +9,22 @@ function ProductoDetalle() {
   const [producto, setProducto] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
-  const [cantidad, setCantidad] = useState(1)
-  const [terapeutaSeleccionado, setTerapeutaSeleccionado] = useState('')
 
-  const incrementar = () => {
-    if (cantidad < producto.stock) {
-      setCantidad(cantidad + 1)
-    }
-  }
-
-  const decrementar = () => {
-    if (cantidad > 1) {
-      setCantidad(cantidad - 1)
-    }
-  }
-
-  const manejarCompra = () => {
-    if (producto.requiereTerapeuta && !terapeutaSeleccionado) {
-      alert('Seleccioná un terapeuta antes de continuar')
-      return
-    }
-
-    if (producto.requiereTerapeuta) {
-      alert(
-        `Agregarás ${cantidad} unidad(es) de ${producto.nombre} con ${terapeutaSeleccionado} al carrito`
-      )
-    } else {
-      alert(
-        `Agregarás ${cantidad} unidad(es) de ${producto.nombre} al carrito`
-      )
-    }
-  }
+  const {
+    obtenerCantidad,
+    aumentarCantidad,
+    disminuirCantidad,
+  } = useContext(CartContext)
 
   useEffect(() => {
-    fetch('/data/productos.json')
+    const controller = new AbortController()
+
+    setCargando(true)
+    setError(null)
+
+    fetch('/data/productos.json', {
+      signal: controller.signal,
+    })
       .then((respuesta) => {
         if (!respuesta.ok) {
           throw new Error('No se pudieron cargar los productos')
@@ -61,20 +44,28 @@ function ProductoDetalle() {
         setProducto(productoEncontrado)
       })
       .catch((error) => {
-        setError(error.message)
+        if (error.name !== 'AbortError') {
+          setError(error.message)
+        }
       })
       .finally(() => {
-        setCargando(false)
+        if (!controller.signal.aborted) {
+          setCargando(false)
+        }
       })
+
+    return () => controller.abort()
   }, [id])
 
   if (cargando) {
     return <p>Cargando producto...</p>
   }
 
-  if (error) {
-    return <p>Error: {error}</p>
+  if (error || !producto) {
+    return <p>Error: {error || 'No se encontró el producto'}</p>
   }
+
+  const cantidad = obtenerCantidad(producto.id)
 
   return (
     <section className={styles.detalle}>
@@ -103,39 +94,30 @@ function ProductoDetalle() {
           Stock disponible: {producto.stock}
         </p>
 
-        {producto.requiereTerapeuta && (
-          <div className={styles.selector}>
-            <label htmlFor="terapeuta">
-              Elegí un terapeuta:
-            </label>
-
-            <select
-              id="terapeuta"
-              value={terapeutaSeleccionado}
-              onChange={(e) =>
-                setTerapeutaSeleccionado(e.target.value)
-              }
-            >
-              <option value="">Seleccionar</option>
-              <option value="Ana Pérez">Ana Pérez</option>
-              <option value="Martín López">Martín López</option>
-              <option value="Laura Gómez">Laura Gómez</option>
-            </select>
-          </div>
-        )}
-
         <div className={styles.contador}>
-          <button onClick={decrementar}>-</button>
+          <button
+            onClick={() => disminuirCantidad(producto.id)}
+            disabled={cantidad === 0}
+          >
+            -
+          </button>
+
           <span>{cantidad}</span>
-          <button onClick={incrementar}>+</button>
+
+          <button
+            onClick={() => aumentarCantidad(producto)}
+            disabled={cantidad >= producto.stock}
+          >
+            +
+          </button>
         </div>
 
-        <button
+        <Link
+          to="/carrito"
           className={styles.botonComprar}
-          onClick={manejarCompra}
         >
-          Agregar al carrito
-        </button>
+          Ir al carrito
+        </Link>
       </div>
     </section>
   )

@@ -79,3 +79,12 @@
 .botonDetalle:hover {
   background-color: #e8efe9;
 }
+
+.botonComprar {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 12px;
+}

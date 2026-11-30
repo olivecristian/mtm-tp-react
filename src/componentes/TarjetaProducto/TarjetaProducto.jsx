@@ -1,6 +1,6 @@
 import styles from './TarjetaProducto.module.css'
 import { Link } from 'react-router-dom'
-import { useContext, useState } from 'react'
+import { useContext } from 'react'
 import { CartContext } from '../../context/CartContext'
 
 function TarjetaProducto({
@@ -13,32 +13,20 @@ function TarjetaProducto({
   descripcion,
   requiereTerapeuta
 }) {
-  const [cantidad, setCantidad] = useState(0);
+  const {
+    obtenerCantidad,
+    aumentarCantidad,
+    disminuirCantidad,
+  } = useContext(CartContext)
 
-  const { agregarProducto } = useContext(CartContext)
-
-  const incrementar = () => {
-    if (cantidad < stock) {
-      setCantidad(cantidad + 1)
-    }
+  const producto = {
+    id,
+    nombre,
+    precio,
+    stock,
   }
 
-  const decrementar = () => {
-    if (cantidad > 0) {
-      setCantidad(cantidad - 1)
-    }
-  }
-  
-  const manejarCompra = () => {
-    agregarProducto({
-      id,
-      nombre,
-      precio,
-      cantidad,
-    })
-
-    alert(`Agregaste ${cantidad} unidad(es) de ${nombre} al carrito`)
-  }
+  const cantidad = obtenerCantidad(id)
 
   return (
     <article className={styles.tarjeta}>
@@ -54,11 +42,21 @@ function TarjetaProducto({
 
       <div className={styles.filaSuperior}>
         <div className={styles.contador}>
-          <button onClick={decrementar}>-</button>
+          <button
+            onClick={() => disminuirCantidad(id)}
+            disabled={cantidad === 0}
+          >
+            -
+          </button>
 
           <span>{cantidad}</span>
 
-          <button onClick={incrementar}>+</button>
+          <button
+            onClick={() => aumentarCantidad(producto)}
+            disabled={cantidad >= stock}
+          >
+            +
+          </button>
         </div>
 
         <Link
@@ -69,13 +67,12 @@ function TarjetaProducto({
         </Link>
       </div>
 
-      <button
+      <Link
+        to="/carrito"
         className={styles.botonComprar}
-        onClick={manejarCompra}
       >
-        Comprar
-      </button>
-
+        Ir al carrito
+      </Link>
     </article>
   )
 }

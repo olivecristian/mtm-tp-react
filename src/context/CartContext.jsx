@@ -6,58 +6,91 @@ export function CartProvider({ children }) {
   const [carrito, setCarrito] = useState([])
 
   const agregarProducto = (producto) => {
-    const productoExistente = carrito.find(
-      (item) => item.id === producto.id
-    )
+    if (
+      !Number.isInteger(producto.cantidad) ||
+      producto.cantidad <= 0 ||
+      !Number.isInteger(producto.stock) ||
+      producto.stock < 0
+    ) {
+      return
+    }
 
-    if (productoExistente) {
-      const carritoActualizado = carrito.map((item) =>
-        item.id === producto.id
-          ? {
-              ...item,
-              cantidad: item.cantidad + producto.cantidad,
-            }
-          : item
+    setCarrito((carritoAnterior) => {
+      const productoExistente = carritoAnterior.find(
+        (item) => item.id === producto.id
       )
 
-      setCarrito(carritoActualizado)
-    } else {
-      setCarrito([...carrito, producto])
-    }
+      const cantidadActual = productoExistente
+        ? productoExistente.cantidad
+        : 0
+
+      if (cantidadActual + producto.cantidad > producto.stock) {
+        return carritoAnterior
+      }
+
+      if (productoExistente) {
+        return carritoAnterior.map((item) =>
+          item.id === producto.id
+            ? {
+                ...item,
+                cantidad: item.cantidad + producto.cantidad,
+              }
+            : item
+        )
+      }
+
+      return [...carritoAnterior, producto]
+    })
   }
 
-  const aumentarCantidad = (id) => {
-    const carritoActualizado = carrito.map((item) =>
-      item.id === id
-        ? { ...item, cantidad: item.cantidad + 1 }
-        : item
-    )
-
-    setCarrito(carritoActualizado)
+  const aumentarCantidad = (producto) => {
+    agregarProducto({
+      ...producto,
+      cantidad: 1,
+    })
   }
 
   const disminuirCantidad = (id) => {
-    const carritoActualizado = carrito.map((item) =>
-      item.id === id && item.cantidad > 1
-        ? { ...item, cantidad: item.cantidad - 1 }
-        : item
+    setCarrito((carritoAnterior) =>
+      carritoAnterior
+        .map((item) =>
+          item.id === id
+            ? { ...item, cantidad: item.cantidad - 1 }
+            : item
+        )
+        .filter((item) => item.cantidad > 0)
     )
-
-    setCarrito(carritoActualizado)
   }
 
   const eliminarProducto = (id) => {
-    const carritoActualizado = carrito.filter(
-      (item) => item.id !== id
+    setCarrito((carritoAnterior) =>
+      carritoAnterior.filter((item) => item.id !== id)
     )
+  }
 
-    setCarrito(carritoActualizado)
+  const vaciarCarrito = () => {
+    setCarrito([])
   }
 
   const cantidadTotal = carrito.reduce(
     (total, item) => total + item.cantidad,
     0
   )
+
+  const precioTotal = carrito.reduce(
+    (total, item) => total + item.precio * item.cantidad,
+    0
+  )
+
+  const obtenerCantidad = (id) => {
+    const productoExistente = carrito.find(
+      (item) => item.id === id
+    )
+
+    return productoExistente
+      ? productoExistente.cantidad
+      : 0
+  }
 
   return (
     <CartContext.Provider
@@ -67,7 +100,10 @@ export function CartProvider({ children }) {
         aumentarCantidad,
         disminuirCantidad,
         eliminarProducto,
+        vaciarCarrito,
+        obtenerCantidad,
         cantidadTotal,
+        precioTotal,
       }}
     >
       {children}
