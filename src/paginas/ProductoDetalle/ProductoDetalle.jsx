@@ -1,6 +1,7 @@
 import { useEffect, useState, useContext } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { CartContext } from '../../context/CartContext'
+import { readProducto } from '../../services/productosService'
 import styles from './ProductoDetalle.module.css'
 
 function ProductoDetalle() {
@@ -17,44 +18,32 @@ function ProductoDetalle() {
   } = useContext(CartContext)
 
   useEffect(() => {
-    const controller = new AbortController()
+    let activo = true
 
     setCargando(true)
     setError(null)
+    setProducto(null)
 
-    fetch('/data/productos.json', {
-      signal: controller.signal,
-    })
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error('No se pudieron cargar los productos')
-        }
-
-        return respuesta.json()
-      })
+    readProducto(id)
       .then((datos) => {
-        const productoEncontrado = datos.find(
-          (producto) => producto.id === Number(id)
-        )
-
-        if (!productoEncontrado) {
-          throw new Error('No se encontró el producto')
+        if (activo) {
+          setProducto(datos)
         }
-
-        setProducto(productoEncontrado)
       })
       .catch((error) => {
-        if (error.name !== 'AbortError') {
+        if (activo) {
           setError(error.message)
         }
       })
       .finally(() => {
-        if (!controller.signal.aborted) {
+        if (activo) {
           setCargando(false)
         }
       })
 
-    return () => controller.abort()
+    return () => {
+      activo = false
+    }
   }, [id])
 
   if (cargando) {
@@ -124,3 +113,4 @@ function ProductoDetalle() {
 }
 
 export default ProductoDetalle
+

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { readProfesional } from '../../services/profesionalesService'
 import styles from './ProfesionalDetalle.module.css'
 
 function ProfesionalDetalle() {
@@ -10,50 +11,52 @@ function ProfesionalDetalle() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    fetch('/data/profesionales.json')
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error('No se pudieron cargar los profesionales')
-        }
+    let activo = true
 
-        return respuesta.json()
-      })
+    setCargando(true)
+    setError(null)
+    setProfesional(null)
+
+    readProfesional(id)
       .then((datos) => {
-        const profesionalEncontrado = datos.find(
-          (profesional) => profesional.id === Number(id)
-        )
-
-        if (!profesionalEncontrado) {
-          throw new Error('No se encontró el profesional')
+        if (activo) {
+          setProfesional(datos)
         }
-
-        setProfesional(profesionalEncontrado)
       })
       .catch((error) => {
-        setError(error.message)
+        if (activo) {
+          setError(error.message)
+        }
       })
       .finally(() => {
-        setCargando(false)
+        if (activo) {
+          setCargando(false)
+        }
       })
+
+    return () => {
+      activo = false
+    }
   }, [id])
 
   if (cargando) {
     return <p>Cargando profesional...</p>
   }
 
-  if (error) {
-    return <p>Error: {error}</p>
+  if (error || !profesional) {
+    return (
+      <p>Error: {error || 'No se encontró el profesional'}</p>
+    )
   }
+
 
   return (
     <section className={styles.detalle}>
-      <div className={styles.imagenContenedor}>
-        <img
-          className={styles.imagen}
-          src={profesional.foto}
-          alt={profesional.nombre}
-        />
-      </div>
+      <img
+        className={styles.imagen}
+        src={profesional.foto}
+        alt={profesional.nombre}
+      />
 
       <div className={styles.info}>
         <h2 className={styles.nombre}>
@@ -68,20 +71,14 @@ function ProfesionalDetalle() {
           {profesional.descripcionCorta}
         </p>
 
-        <div className={styles.bloque}>
+        <div className={styles.grupo}>
           <h3>Especialidades</h3>
-
-          <p>
-            {profesional.especialidades.join(' · ')}
-          </p>
+          <p>{profesional.especialidades.join(' · ')}</p>
         </div>
 
-        <div className={styles.bloque}>
+        <div className={styles.grupo}>
           <h3>Modalidades</h3>
-
-          <p>
-            {profesional.modalidades.join(' · ')}
-          </p>
+          <p>{profesional.modalidades.join(' · ')}</p>
         </div>
       </div>
     </section>

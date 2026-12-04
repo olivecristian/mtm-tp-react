@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { readProfesionales } from '../../services/profesionalesService'
 import ListaProfesionales from '../ListaProfesionales/ListaProfesionales'
 
 function ProfesionalesContainer() {
@@ -7,23 +8,28 @@ function ProfesionalesContainer() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    fetch('/data/profesionales.json')
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error('No se pudieron cargar los profesionales')
-        }
+    let activo = true
 
-        return respuesta.json()
-      })
+    readProfesionales()
       .then((datos) => {
-        setProfesionales(datos)
+        if (activo) {
+          setProfesionales(datos)
+        }
       })
       .catch((error) => {
-        setError(error.message)
+        if (activo) {
+          setError(error.message)
+        }
       })
       .finally(() => {
-        setCargando(false)
+        if (activo) {
+          setCargando(false)
+        }
       })
+
+    return () => {
+      activo = false
+    }
   }, [])
 
   if (cargando) {
@@ -32,6 +38,10 @@ function ProfesionalesContainer() {
 
   if (error) {
     return <p>Error: {error}</p>
+  }
+
+  if (profesionales.length === 0) {
+    return <p>No hay profesionales para mostrar.</p>
   }
 
   return (
