@@ -10,6 +10,11 @@ import AgregarProducto from './paginas/AgregarProducto/AgregarProducto'
 import ProfesionalDetalle from './paginas/ProfesionalDetalle/ProfesionalDetalle'
 import ProductoDetalle from './paginas/ProductoDetalle/ProductoDetalle'
 import Carrito from './componentes/Carrito/Carrito'
+import FormularioAuth from './componentes/FormularioAuth/FormularioAuth'
+import ProtectedRoute from './componentes/ProtectedRoute/ProtectedRoute'
+import Perfil from './paginas/Perfil/Perfil'
+import AccesoDenegado from './paginas/AccesoDenegado/AccesoDenegado'
+
 
 function App() {
   return (
@@ -18,8 +23,23 @@ function App() {
         <Route path="/" element={<Inicio />} />
         <Route path="/profesionales" element={<Profesionales />} />
         <Route path="/recursos" element={<Recursos />} />
-        <Route path="/agregar-producto" element={<AgregarProducto />} />
-        <Route path="/carrito" element={<Carrito />} />
+        <Route
+          path="/carrito"
+          element={
+            <ProtectedRoute>
+              <Carrito />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/agregar-producto"
+          element={
+            <ProtectedRoute rolesPermitidos={['admin']}>
+              <AgregarProducto />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/profesional/:id"
@@ -29,6 +49,32 @@ function App() {
         <Route
           path="/producto/:id"
           element={<ProductoDetalle />}
+        />
+
+        <Route
+          path="/login"
+          element={<FormularioAuth key="login" />}
+        />
+
+        <Route
+          path="/registro"
+          element={
+            <FormularioAuth key="registro" registro={true} />
+          }
+        />
+
+        <Route
+          path="/acceso-denegado"
+          element={<AccesoDenegado />}
+        />
+
+        <Route
+          path="/perfil"
+          element={
+            <ProtectedRoute>
+              <Perfil />
+            </ProtectedRoute>
+          }
         />
       </Route>
     </Routes>
