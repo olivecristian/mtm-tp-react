@@ -5,6 +5,9 @@ import {
   getDocs,
   query,
   where,
+  setDoc,
+  updateDoc,
+  deleteDoc,
 } from 'firebase/firestore'
 
 import { db } from '../firebase/config'
@@ -28,7 +31,6 @@ export const readProductos = async (soloDestacados = false) => {
 // READ: obtener un producto por su ID
 export const readProducto = async (id) => {
   const productoRef = doc(db, 'productos', id)
-
   const documento = await getDoc(productoRef)
 
   if (!documento.exists()) {
@@ -41,3 +43,42 @@ export const readProducto = async (id) => {
   }
 }
 
+// CREATE: crear un producto
+export const crearProducto = async (producto) => {
+  const { id, ...datosProducto } = producto
+
+  const productoRef = doc(db, 'productos', id)
+  const documentoExistente = await getDoc(productoRef)
+
+  if (documentoExistente.exists()) {
+    throw new Error('Ya existe un producto con ese ID')
+  }
+
+  await setDoc(productoRef, datosProducto)
+
+  return {
+    ...datosProducto,
+    id,
+  }
+}
+
+// UPDATE: actualizar un producto
+export const actualizarProducto = async (producto) => {
+  const { id, ...datosProducto } = producto
+
+  const productoRef = doc(db, 'productos', id)
+
+  await updateDoc(productoRef, datosProducto)
+
+  return {
+    ...datosProducto,
+    id,
+  }
+}
+
+// DELETE: eliminar un producto
+export const eliminarProducto = async (id) => {
+  const productoRef = doc(db, 'productos', id)
+
+  await deleteDoc(productoRef)
+}

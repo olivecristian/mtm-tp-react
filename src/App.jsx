@@ -33,7 +33,7 @@ function App() {
         />
 
         <Route
-          path="/agregar-producto"
+          path="/gestion"
           element={
             <ProtectedRoute rolesPermitidos={['admin']}>
               <AgregarProducto />

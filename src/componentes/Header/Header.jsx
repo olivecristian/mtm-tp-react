@@ -40,8 +40,8 @@ function Header() {
         <Link to="/recursos">Recursos</Link>
 
         {user?.rol === 'admin' && (
-          <Link to="/agregar-producto">
-            Agregar producto
+          <Link to="/gestion">
+            Gestión
           </Link>
         )}
 
