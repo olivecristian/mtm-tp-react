@@ -1,16 +1,176 @@
-# React + Vite
+# My Therapy Moment — React JS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Proyecto final | Talento Tech | 2026
 
-Currently, two official plugins are available:
+My Therapy Moment es una aplicación web orientada a facilitar el acceso a profesionales de la psicología, servicios terapéuticos y recursos relacionados con el bienestar emocional.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El proyecto fue desarrollado como trabajo práctico del curso de React JS de Talento Tech, integrando los conocimientos adquiridos durante la cursada.
 
-## React Compiler
+## Demo online
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+https://mtm-tp-react.netlify.app/
 
-## Expanding the ESLint configuration
+## Repositorio
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+https://github.com/olivecristian/mtm-tp-react
+
+## Tecnologías utilizadas
+
+- React JS
+- JavaScript
+- Vite
+- HTML5
+- CSS Modules
+- React Router DOM
+- Context API
+- Firebase Authentication
+- Cloud Firestore
+- Git y GitHub
+- Netlify
+
+## Funcionalidades implementadas
+
+### Catálogo de productos y servicios
+
+- Consulta dinámica de productos desde Firestore.
+- Visualización de productos destacados en Inicio.
+- Catálogo completo en la sección Recursos.
+- Páginas individuales de detalle.
+- Organización por categorías.
+- Indicadores de carga y manejo de errores.
+
+### Directorio de profesionales
+
+- Perfiles obtenidos desde Firestore.
+- Tarjetas individuales de profesionales.
+- Páginas de detalle con información sobre orientación, especialidades y modalidades de atención.
+
+### Carrito de compras
+
+- Estado global mediante Context API.
+- Sincronización de cantidades entre las diferentes vistas.
+- Incorporación y eliminación de productos.
+- Validación de cantidades según el stock disponible.
+- Cálculo de subtotales y total de compra.
+- Vaciado del carrito.
+- Finalización simulada de compra.
+
+### Autenticación y autorización
+
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Persistencia de la sesión mediante Firebase Authentication.
+- Estado global de autenticación mediante AuthContext.
+- Roles de usuario y administrador.
+- Rutas protegidas.
+- Página de perfil personal.
+
+### Administración de productos
+
+- Creación de productos.
+- Lectura y listado de productos.
+- Edición de productos existentes.
+- Eliminación con confirmación previa.
+- Formulario reutilizable para creación y edición.
+- Validación de datos.
+- Gestión de productos destacados.
+- Acceso restringido a administradores.
+
+## Arquitectura del proyecto
+
+La aplicación está organizada mediante componentes reutilizables, páginas, contextos y servicios.
+
+    src/
+    ├── componentes/
+    ├── context/
+    ├── firebase/
+    ├── paginas/
+    ├── services/
+    ├── App.jsx
+    ├── App.css
+    └── main.jsx
+
+La capa de servicios centraliza las operaciones de acceso a Firestore, separando la lógica de comunicación con la base de datos de los componentes de presentación.
+
+## Instalación y ejecución local
+
+### Requisitos
+
+- Node.js compatible con la versión de Vite del proyecto.
+- npm.
+- Git.
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/olivecristian/mtm-tp-react.git
+```
+
+### 2. Ingresar en la carpeta del proyecto
+
+```bash
+cd mtm-tp-react
+```
+
+### 3. Instalar las dependencias
+
+```bash
+npm ci
+```
+
+### 4. Iniciar el servidor de desarrollo
+
+```bash
+npm run dev
+```
+
+Abrir en el navegador la dirección indicada por Vite.
+
+### 5. Generar una versión de producción
+
+```bash
+npm run build
+```
+
+### 6. Visualizar la versión de producción localmente
+
+```bash
+npm run preview
+```
+
+## Configuración de Firebase
+
+La configuración del SDK se encuentra en:
+
+    src/firebase/config.js
+
+La aplicación utiliza Firebase Authentication para gestionar las sesiones de usuario y Cloud Firestore para almacenar y consultar información.
+
+Las operaciones administrativas se encuentran restringidas mediante reglas de seguridad de Firestore y rutas protegidas en React.
+
+Para utilizar un proyecto Firebase independiente será necesario sustituir la configuración, habilitar Authentication, crear las colecciones correspondientes y configurar sus reglas de seguridad.
+
+Las credenciales de administración para la evaluación se proporcionan por separado.
+
+## Diseño
+
+La interfaz utiliza componentes reutilizables, CSS Modules, Flexbox, Grid y media queries para adaptar la presentación a diferentes tamaños de pantalla.
+
+## Estado del proyecto
+
+Versión académica funcional, en desarrollo.
+
+Próximas mejoras:
+
+- Gestión de cupones.
+- Ampliación del catálogo.
+- Buscador y paginación.
+- Optimización de la interfaz y accesibilidad.
+
+## Consideraciones
+
+Los perfiles profesionales y los productos presentados corresponden a una demostración académica.
+
+La aplicación no procesa pagos reales, no registra pedidos comerciales ni descuenta automáticamente el inventario al finalizar una compra. El carrito se mantiene en memoria durante la navegación.
+
+Este proyecto académico es independiente de la aplicación real de My Therapy Moment.
