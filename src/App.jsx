@@ -14,7 +14,7 @@ import FormularioAuth from './componentes/FormularioAuth/FormularioAuth'
 import ProtectedRoute from './componentes/ProtectedRoute/ProtectedRoute'
 import Perfil from './paginas/Perfil/Perfil'
 import AccesoDenegado from './paginas/AccesoDenegado/AccesoDenegado'
-
+import GestionCupones from './componentes/GestionCupones/GestionCupones'
 
 function App() {
   return (
@@ -37,6 +37,15 @@ function App() {
           element={
             <ProtectedRoute rolesPermitidos={['admin']}>
               <AgregarProducto />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/cupones"
+          element={
+            <ProtectedRoute rolesPermitidos={['admin']}>
+              <GestionCupones />
             </ProtectedRoute>
           }
         />

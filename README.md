@@ -76,6 +76,15 @@ https://github.com/olivecristian/mtm-tp-react
 - Gestión de productos destacados.
 - Acceso restringido a administradores.
 
+### Administración de cupones
+
+- Creación de cupones con código y porcentaje de descuento.
+- Almacenamiento en Cloud Firestore.
+- Visualización y actualización en tiempo real.
+- Eliminación con confirmación previa.
+- Validación de códigos y porcentajes.
+- Acceso exclusivo para administradores.
+
 ## Arquitectura del proyecto
 
 La aplicación está organizada mediante componentes reutilizables, páginas, contextos y servicios.
@@ -162,7 +171,6 @@ Versión académica funcional, en desarrollo.
 
 Próximas mejoras:
 
-- Gestión de cupones.
 - Ampliación del catálogo.
 - Buscador y paginación.
 - Optimización de la interfaz y accesibilidad.
