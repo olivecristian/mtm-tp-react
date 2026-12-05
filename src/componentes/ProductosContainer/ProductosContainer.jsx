@@ -1,8 +1,131 @@
 import { useEffect, useState } from 'react'
-import { readProductos } from '../../services/productosService'
-import ListaProductos from '../ListaProductos/ListaProductos'
 
-function ProductosContainer({ soloDestacados = false }) {
+import {
+  readProductos,
+  readPaginaProductos,
+} from '../../services/productosService'
+
+import ListaProductos from '../ListaProductos/ListaProductos'
+import styles from './ProductosContainer.module.css'
+
+const PRODUCTOS_POR_PAGINA = 4
+
+// Normalizar texto para facilitar las búsquedas
+const normalizarTexto = (texto) => {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+}
+
+// Catálogo con paginación desde Firestore
+function CatalogoPaginado() {
+  const [productos, setProductos] = useState([])
+  const [cursores, setCursores] = useState([null])
+  const [ultimoVisible, setUltimoVisible] = useState(null)
+  const [hayMas, setHayMas] = useState(false)
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState(null)
+
+  const pagina = cursores.length
+  const cursor = cursores[pagina - 1]
+
+  useEffect(() => {
+    let activo = true
+
+    setCargando(true)
+    setError(null)
+
+    readPaginaProductos(cursor, PRODUCTOS_POR_PAGINA)
+      .then((datos) => {
+        if (activo) {
+          setProductos(datos.productos)
+          setUltimoVisible(datos.ultimoVisible)
+          setHayMas(datos.hayMas)
+        }
+      })
+      .catch((error) => {
+        if (activo) {
+          setError(error.message)
+        }
+      })
+      .finally(() => {
+        if (activo) {
+          setCargando(false)
+        }
+      })
+
+    return () => {
+      activo = false
+    }
+  }, [cursor])
+
+  const siguientePagina = () => {
+    if (cargando || !hayMas || !ultimoVisible) return
+
+    setCargando(true)
+
+    setCursores((anteriores) => [
+      ...anteriores,
+      ultimoVisible,
+    ])
+  }
+
+  const anteriorPagina = () => {
+    if (cargando || pagina === 1) return
+
+    setCargando(true)
+
+    setCursores((anteriores) =>
+      anteriores.slice(0, -1)
+    )
+  }
+
+  return (
+    <>
+      {cargando ? (
+        <p role="status">Cargando productos...</p>
+      ) : error ? (
+        <p role="alert">Error: {error}</p>
+      ) : productos.length === 0 ? (
+        <p>No hay productos para mostrar.</p>
+      ) : (
+        <ListaProductos productos={productos} />
+      )}
+
+      <nav
+        className={styles.paginador}
+        aria-label="Paginación de productos"
+      >
+        <button
+          onClick={anteriorPagina}
+          disabled={pagina === 1 || cargando}
+        >
+          Anterior
+        </button>
+
+        <span aria-live="polite">
+          Página {pagina}
+        </span>
+
+        <button
+          onClick={siguientePagina}
+          disabled={!hayMas || cargando || Boolean(error)}
+        >
+          Siguiente
+        </button>
+      </nav>
+    </>
+  )
+}
+
+// Catálogo para búsquedas y productos destacados
+function CatalogoCompleto({
+  soloDestacados = false,
+  busqueda = '',
+  categoria = '',
+}) {
   const [productos, setProductos] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
@@ -35,20 +158,114 @@ function ProductosContainer({ soloDestacados = false }) {
     }
   }, [soloDestacados])
 
+  const productosFiltrados = productos.filter((producto) => {
+    const coincideNombre = normalizarTexto(
+      producto.nombre
+    ).includes(normalizarTexto(busqueda))
+
+    const coincideCategoria =
+      categoria === '' || producto.categoria === categoria
+
+    return coincideNombre && coincideCategoria
+  })
+
   if (cargando) {
-    return <p>Cargando productos...</p>
+    return <p role="status">Cargando productos...</p>
   }
 
   if (error) {
-    return <p>Error: {error}</p>
+    return <p role="alert">Error: {error}</p>
   }
 
-  if (productos.length === 0) {
-    return <p>No hay productos para mostrar.</p>
+  if (productosFiltrados.length === 0) {
+    return <p>No se encontraron productos.</p>
   }
 
   return (
-    <ListaProductos productos={productos} />
+    <>
+      {!soloDestacados && (
+        <p className={styles.resultados} role="status">
+          Resultados: {productosFiltrados.length}
+        </p>
+      )}
+
+      <ListaProductos productos={productosFiltrados} />
+    </>
+  )
+}
+
+// Componente principal
+function ProductosContainer({
+  soloDestacados = false,
+}) {
+  const [busqueda, setBusqueda] = useState('')
+  const [categoria, setCategoria] = useState('')
+
+  const hayFiltros =
+    busqueda.trim() !== '' || categoria !== ''
+
+  if (soloDestacados) {
+    return <CatalogoCompleto soloDestacados />
+  }
+
+  const limpiarFiltros = () => {
+    setBusqueda('')
+    setCategoria('')
+  }
+
+  return (
+    <div className={styles.catalogo}>
+      <div className={styles.filtros}>
+        <div className={styles.campo}>
+          <label htmlFor="busqueda-productos">
+            Buscar productos
+          </label>
+
+          <input
+            id="busqueda-productos"
+            type="search"
+            placeholder="Ej.: ansiedad, mindfulness..."
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+          />
+        </div>
+
+        <div className={styles.campo}>
+          <label htmlFor="categoria-productos">
+            Categoría
+          </label>
+
+          <select
+            id="categoria-productos"
+            value={categoria}
+            onChange={(e) => setCategoria(e.target.value)}
+          >
+            <option value="">Todas las categorías</option>
+            <option value="Sesiones">Sesiones</option>
+            <option value="Recursos">Recursos</option>
+            <option value="Talleres">Talleres</option>
+          </select>
+        </div>
+
+        {hayFiltros && (
+          <button
+            className={styles.limpiar}
+            onClick={limpiarFiltros}
+          >
+            Limpiar filtros
+          </button>
+        )}
+      </div>
+
+      {hayFiltros ? (
+        <CatalogoCompleto
+          busqueda={busqueda}
+          categoria={categoria}
+        />
+      ) : (
+        <CatalogoPaginado />
+      )}
+    </div>
   )
 }
 
