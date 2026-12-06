@@ -149,17 +149,34 @@ npm run preview
 
 ## Configuración de Firebase
 
-La configuración del SDK se encuentra en:
+Para ejecutar el proyecto localmente, creá `.env.local` en la raíz a partir de `.env.example`:
 
-    src/firebase/config.js
+```bash
+cp .env.example .env.local
+```
+
+Completá las variables con la configuración de la aplicación web de Firebase
+(Configuración del proyecto → General → Tus aplicaciones). Vite carga las variables
+con prefijo `VITE_` al iniciar el servidor; si las cambiás, reiniciá `npm run dev`.
+
+La aplicación requiere estas variables:
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+`src/firebase/config.js` inicializa Firebase Authentication y Cloud Firestore con esos valores.
+`.env.local` está excluido de Git. No agregues claves privadas, credenciales de administrador
+ni archivos de cuenta de servicio a las variables del cliente.
 
 La aplicación utiliza Firebase Authentication para gestionar las sesiones de usuario y Cloud Firestore para almacenar y consultar información.
 
 Las operaciones administrativas se encuentran restringidas mediante reglas de seguridad de Firestore y rutas protegidas en React.
 
-Para utilizar un proyecto Firebase independiente será necesario sustituir la configuración, habilitar Authentication, crear las colecciones correspondientes y configurar sus reglas de seguridad.
-
-Las credenciales de administración para la evaluación se proporcionan por separado.
+Para utilizar otro proyecto Firebase será necesario habilitar Authentication, crear las colecciones correspondientes y configurar sus reglas de seguridad.
 
 ## Diseño
 
