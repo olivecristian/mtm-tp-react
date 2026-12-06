@@ -2,8 +2,8 @@ import { useNavigate } from 'react-router-dom'
 import { useContext } from 'react'
 import { FiUser, FiShield, FiLogOut } from 'react-icons/fi'
 
-import { useAuth } from '../../context/AuthContext'
-import { CartContext } from '../../context/CartContext'
+import { useAuth } from '../../context/auth-context'
+import { CartContext } from '../../context/cart-context'
 import styles from './Perfil.module.css'
 
 function Perfil() {
@@ -16,7 +16,7 @@ function Perfil() {
       await logout()
       vaciarCarrito()
       navigate('/')
-    } catch (error) {
+    } catch {
       alert('No se pudo cerrar sesión.')
     }
   }

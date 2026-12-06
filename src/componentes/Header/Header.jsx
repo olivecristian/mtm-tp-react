@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { CartContext } from '../../context/CartContext'
-import { useAuth } from '../../context/AuthContext'
+import { CartContext } from '../../context/cart-context'
+import { useAuth } from '../../context/auth-context'
 import styles from './Header.module.css'
 import {
   FiShoppingCart,
@@ -22,7 +22,7 @@ function Header() {
       await logout()
       vaciarCarrito()
       navigate('/')
-    } catch (error) {
+    } catch {
       alert('No se pudo cerrar sesión.')
     }
   }

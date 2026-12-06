@@ -1,6 +1,4 @@
 import {
-  createContext,
-  useContext,
   useState,
   useEffect,
 } from 'react'
@@ -14,20 +12,7 @@ import {
 
 import { doc, getDoc } from 'firebase/firestore'
 import { auth, db } from '../firebase/config'
-
-export const AuthContext = createContext()
-
-export const useAuth = () => {
-  const context = useContext(AuthContext)
-
-  if (!context) {
-    throw new Error(
-      'useAuth debe utilizarse dentro de AuthProvider'
-    )
-  }
-
-  return context
-}
+import { AuthContext } from './auth-context'
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)

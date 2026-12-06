@@ -7,7 +7,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 16px;
-  margin: 28px 0 12px;
+  margin: 28px 0 24px;
   padding: 20px;
   background-color: #fffaf2;
   border: 1px solid #d8cdbd;
@@ -69,6 +69,7 @@
 
 .resultados {
   margin-top: 20px;
+  margin-bottom: 24px;
   color: #52665c;
 }
 

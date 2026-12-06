@@ -37,9 +37,6 @@ function CatalogoPaginado() {
   useEffect(() => {
     let activo = true
 
-    setCargando(true)
-    setError(null)
-
     readPaginaProductos(cursor, PRODUCTOS_POR_PAGINA)
       .then((datos) => {
         if (activo) {
@@ -68,6 +65,7 @@ function CatalogoPaginado() {
     if (cargando || !hayMas || !ultimoVisible) return
 
     setCargando(true)
+    setError(null)
 
     setCursores((anteriores) => [
       ...anteriores,
@@ -79,6 +77,7 @@ function CatalogoPaginado() {
     if (cargando || pagina === 1) return
 
     setCargando(true)
+    setError(null)
 
     setCursores((anteriores) =>
       anteriores.slice(0, -1)
@@ -131,30 +130,35 @@ function CatalogoCompleto({
   busqueda = '',
   categoria = '',
 }) {
-  const [productos, setProductos] = useState([])
-  const [cargando, setCargando] = useState(true)
-  const [error, setError] = useState(null)
+  const [carga, setCarga] = useState({
+    soloDestacados,
+    productos: [],
+    cargando: true,
+    error: null,
+  })
 
   useEffect(() => {
     let activo = true
 
-    setCargando(true)
-    setError(null)
-
     readProductos(soloDestacados)
       .then((datos) => {
         if (activo) {
-          setProductos(datos)
+          setCarga({
+            soloDestacados,
+            productos: datos,
+            cargando: false,
+            error: null,
+          })
         }
       })
       .catch((error) => {
         if (activo) {
-          setError(error.message)
-        }
-      })
-      .finally(() => {
-        if (activo) {
-          setCargando(false)
+          setCarga({
+            soloDestacados,
+            productos: [],
+            cargando: false,
+            error: error.message,
+          })
         }
       })
 
@@ -162,6 +166,11 @@ function CatalogoCompleto({
       activo = false
     }
   }, [soloDestacados])
+
+  const cargaActual = carga.soloDestacados === soloDestacados
+  const cargando = !cargaActual || carga.cargando
+  const productos = cargaActual ? carga.productos : []
+  const error = cargaActual ? carga.error : null
 
   const productosFiltrados = productos.filter((producto) => {
     const coincideNombre = normalizarTexto(

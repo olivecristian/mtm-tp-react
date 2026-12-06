@@ -7,31 +7,28 @@ import styles from './ProfesionalDetalle.module.css'
 function ProfesionalDetalle() {
   const { id } = useParams()
 
-  const [profesional, setProfesional] = useState(null)
-  const [cargando, setCargando] = useState(true)
-  const [error, setError] = useState(null)
+  const [consulta, setConsulta] = useState({
+    id: null,
+    profesional: null,
+    error: null,
+  })
 
   useEffect(() => {
     let activo = true
 
-    setCargando(true)
-    setError(null)
-    setProfesional(null)
-
     readProfesional(id)
       .then((datos) => {
         if (activo) {
-          setProfesional(datos)
+          setConsulta({ id, profesional: datos, error: null })
         }
       })
       .catch((error) => {
         if (activo) {
-          setError(error.message)
-        }
-      })
-      .finally(() => {
-        if (activo) {
-          setCargando(false)
+          setConsulta({
+            id,
+            profesional: null,
+            error: error.message,
+          })
         }
       })
 
@@ -39,6 +36,11 @@ function ProfesionalDetalle() {
       activo = false
     }
   }, [id])
+
+  const consultaActual = consulta.id === id
+  const cargando = !consultaActual
+  const profesional = consultaActual ? consulta.profesional : null
+  const error = consultaActual ? consulta.error : null
 
   if (cargando) {
     return <SpinnerCarga mensaje="Cargando profesional..." />

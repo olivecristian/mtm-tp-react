@@ -1,6 +1,6 @@
 import { useEffect, useState, useContext } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { CartContext } from '../../context/CartContext'
+import { CartContext } from '../../context/cart-context'
 import { readProducto } from '../../services/productosService'
 import SpinnerCarga from '../../componentes/SpinnerCarga/SpinnerCarga'
 import styles from './ProductoDetalle.module.css'
@@ -8,9 +8,11 @@ import styles from './ProductoDetalle.module.css'
 function ProductoDetalle() {
   const { id } = useParams()
 
-  const [producto, setProducto] = useState(null)
-  const [cargando, setCargando] = useState(true)
-  const [error, setError] = useState(null)
+  const [consulta, setConsulta] = useState({
+    id: null,
+    producto: null,
+    error: null,
+  })
 
   const {
     obtenerCantidad,
@@ -21,24 +23,19 @@ function ProductoDetalle() {
   useEffect(() => {
     let activo = true
 
-    setCargando(true)
-    setError(null)
-    setProducto(null)
-
     readProducto(id)
       .then((datos) => {
         if (activo) {
-          setProducto(datos)
+          setConsulta({ id, producto: datos, error: null })
         }
       })
       .catch((error) => {
         if (activo) {
-          setError(error.message)
-        }
-      })
-      .finally(() => {
-        if (activo) {
-          setCargando(false)
+          setConsulta({
+            id,
+            producto: null,
+            error: error.message,
+          })
         }
       })
 
@@ -46,6 +43,11 @@ function ProductoDetalle() {
       activo = false
     }
   }, [id])
+
+  const consultaActual = consulta.id === id
+  const cargando = !consultaActual
+  const producto = consultaActual ? consulta.producto : null
+  const error = consultaActual ? consulta.error : null
 
   if (cargando) {
     return <SpinnerCarga mensaje="Cargando producto..." />

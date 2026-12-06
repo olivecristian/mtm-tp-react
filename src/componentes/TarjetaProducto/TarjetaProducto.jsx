@@ -1,7 +1,7 @@
 import styles from './TarjetaProducto.module.css'
 import { Link } from 'react-router-dom'
 import { useContext } from 'react'
-import { CartContext } from '../../context/CartContext'
+import { CartContext } from '../../context/cart-context'
 
 function TarjetaProducto({
   id,
@@ -9,9 +9,6 @@ function TarjetaProducto({
   nombre,
   precio,
   stock,
-  tipo,
-  descripcion,
-  requiereTerapeuta
 }) {
   const {
     obtenerCantidad,
