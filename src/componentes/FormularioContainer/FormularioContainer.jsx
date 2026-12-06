@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import FormularioProducto from '../FormularioProducto/FormularioProducto'
 import ListadoProductos from '../ListadoProductos/ListadoProductos'
+import ModalConfirmacion from '../ModalConfirmacion/ModalConfirmacion'
+import SpinnerCarga from '../SpinnerCarga/SpinnerCarga'
 
 import {
   readProductos,
@@ -27,6 +29,8 @@ function FormularioContainer() {
   const [productos, setProductos] = useState([])
   const [datosForm, setDatosForm] = useState(estadoInicialForm)
   const [productoAEditar, setProductoAEditar] = useState(null)
+  const [productoAEliminar, setProductoAEliminar] = useState(null)
+  const eliminacionEnCurso = useRef(false)
 
   const [cargando, setCargando] = useState(true)
   const [guardando, setGuardando] = useState(false)
@@ -176,40 +180,50 @@ function FormularioContainer() {
   }
 
   // Eliminar un producto
-  const manejarEliminar = async (id) => {
+  const manejarEliminar = (producto) => {
     if (guardando) return
+    setError(null)
+    setMensaje('')
+    setProductoAEliminar(producto)
+  }
 
-    const confirmar = window.confirm(
-      '¿Querés eliminar este producto? Esta acción no se puede deshacer.'
-    )
+  const confirmarEliminar = async () => {
+    if (
+      guardando ||
+      eliminacionEnCurso.current ||
+      !productoAEliminar
+    ) {
+      return
+    }
 
-    if (!confirmar) return
-
+    eliminacionEnCurso.current = true
     setGuardando(true)
     setError(null)
     setMensaje('')
 
     try {
-      await eliminarProducto(id)
+      await eliminarProducto(productoAEliminar.id)
 
       setProductos((anterior) =>
-        anterior.filter((producto) => producto.id !== id)
+        anterior.filter((producto) => producto.id !== productoAEliminar.id)
       )
 
-      if (productoAEditar?.id === id) {
+      if (productoAEditar?.id === productoAEliminar.id) {
         cancelarEdicion()
       }
 
       setMensaje('Producto eliminado correctamente.')
+      setProductoAEliminar(null)
     } catch (error) {
       setError(error.message)
     } finally {
+      eliminacionEnCurso.current = false
       setGuardando(false)
     }
   }
 
   if (cargando) {
-    return <p>Cargando productos...</p>
+    return <SpinnerCarga mensaje="Cargando productos..." />
   }
 
   if (errorCarga) {
@@ -218,7 +232,7 @@ function FormularioContainer() {
 
   return (
     <>
-      {error && (
+      {error && !productoAEliminar && (
         <p role="alert" style={{ color: '#a34d43' }}>
           {error}
         </p>
@@ -244,6 +258,24 @@ function FormularioContainer() {
         onEditar={manejarEditar}
         onEliminar={manejarEliminar}
         ocupado={guardando}
+      />
+
+      <ModalConfirmacion
+        abierto={Boolean(productoAEliminar)}
+        titulo="Confirmar eliminación"
+        error={error}
+        mensaje={
+          productoAEliminar
+            ? `¿Querés eliminar "${productoAEliminar.nombre}"? Esta acción no se puede deshacer.`
+            : ''
+        }
+        onConfirmar={confirmarEliminar}
+        onCancelar={() => {
+          setProductoAEliminar(null)
+          setError(null)
+        }}
+        procesando={guardando}
+        textoConfirmar="Eliminar producto"
       />
     </>
   )

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { readProfesionales } from '../../services/profesionalesService'
 import ListaProfesionales from '../ListaProfesionales/ListaProfesionales'
+import SpinnerCarga from '../SpinnerCarga/SpinnerCarga'
 
 function ProfesionalesContainer() {
   const [profesionales, setProfesionales] = useState([])
@@ -33,7 +34,7 @@ function ProfesionalesContainer() {
   }, [])
 
   if (cargando) {
-    return <p>Cargando profesionales...</p>
+    return <SpinnerCarga mensaje="Cargando profesionales..." />
   }
 
   if (error) {

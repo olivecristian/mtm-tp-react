@@ -6,6 +6,7 @@ import {
 } from '../../services/productosService'
 
 import ListaProductos from '../ListaProductos/ListaProductos'
+import SpinnerCarga from '../SpinnerCarga/SpinnerCarga'
 import styles from './ProductosContainer.module.css'
 import BotonPaginador from '../BotonPaginador/BotonPaginador'
 import { FiSearch } from 'react-icons/fi'
@@ -87,7 +88,7 @@ function CatalogoPaginado() {
   return (
     <>
       {cargando ? (
-        <p role="status">Cargando productos...</p>
+        <SpinnerCarga mensaje="Cargando productos..." />
       ) : error ? (
         <p role="alert">Error: {error}</p>
       ) : productos.length === 0 ? (
@@ -174,7 +175,7 @@ function CatalogoCompleto({
   })
 
   if (cargando) {
-    return <p role="status">Cargando productos...</p>
+    return <SpinnerCarga mensaje="Cargando productos..." />
   }
 
   if (error) {

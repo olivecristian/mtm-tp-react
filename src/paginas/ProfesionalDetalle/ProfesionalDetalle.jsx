@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { readProfesional } from '../../services/profesionalesService'
+import SpinnerCarga from '../../componentes/SpinnerCarga/SpinnerCarga'
 import styles from './ProfesionalDetalle.module.css'
 
 function ProfesionalDetalle() {
@@ -40,7 +41,7 @@ function ProfesionalDetalle() {
   }, [id])
 
   if (cargando) {
-    return <p>Cargando profesional...</p>
+    return <SpinnerCarga mensaje="Cargando profesional..." />
   }
 
   if (error || !profesional) {

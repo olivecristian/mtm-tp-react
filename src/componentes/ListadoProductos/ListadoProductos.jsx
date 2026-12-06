@@ -52,7 +52,7 @@ function ListadoProductos({
             <button
               type="button"
               className={styles.eliminar}
-              onClick={() => onEliminar(producto.id)}
+              onClick={() => onEliminar(producto)}
               disabled={ocupado}
             >
               Eliminar

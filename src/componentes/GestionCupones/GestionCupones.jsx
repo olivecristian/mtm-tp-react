@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   collection,
   addDoc,
@@ -8,6 +8,7 @@ import {
 } from 'firebase/firestore'
 
 import { db } from '../../firebase/config'
+import ModalConfirmacion from '../ModalConfirmacion/ModalConfirmacion'
 import styles from './GestionCupones.module.css'
 
 const cuponesRef = collection(db, 'cupones')
@@ -16,6 +17,8 @@ function GestionCupones() {
   const [cupones, setCupones] = useState([])
   const [codigo, setCodigo] = useState('')
   const [descuento, setDescuento] = useState('')
+  const [cuponAEliminar, setCuponAEliminar] = useState(null)
+  const eliminacionEnCurso = useRef(false)
 
   const [cargando, setCargando] = useState(true)
   const [guardando, setGuardando] = useState(false)
@@ -97,26 +100,36 @@ function GestionCupones() {
   }
 
   // DELETE: eliminar un cupón
-  const manejarEliminar = async (id) => {
+  const manejarEliminar = (cupon) => {
     if (guardando || errorCarga) return
+    setError(null)
+    setMensaje('')
+    setCuponAEliminar(cupon)
+  }
 
-    const confirmar = window.confirm(
-      '¿Querés eliminar este cupón?'
-    )
-
-    if (!confirmar) return
+  const confirmarEliminar = async () => {
+    if (
+      guardando ||
+      eliminacionEnCurso.current ||
+      !cuponAEliminar
+    ) {
+      return
+    }
 
     setError(null)
     setMensaje('')
     setGuardando(true)
+    eliminacionEnCurso.current = true
 
     try {
-      await deleteDoc(doc(db, 'cupones', id))
+      await deleteDoc(doc(db, 'cupones', cuponAEliminar.id))
 
       setMensaje('Cupón eliminado correctamente.')
+      setCuponAEliminar(null)
     } catch (error) {
       setError(error.message)
     } finally {
+      eliminacionEnCurso.current = false
       setGuardando(false)
     }
   }
@@ -182,7 +195,7 @@ function GestionCupones() {
           {guardando ? 'Procesando...' : 'Crear cupón'}
         </button>
 
-        {error && (
+        {error && !cuponAEliminar && (
           <p className={styles.error} role="alert">
             {error}
           </p>
@@ -213,7 +226,7 @@ function GestionCupones() {
 
               <button
                 className={styles.eliminar}
-                onClick={() => manejarEliminar(cupon.id)}
+                onClick={() => manejarEliminar(cupon)}
                 disabled={guardando}
               >
                 Eliminar
@@ -222,6 +235,21 @@ function GestionCupones() {
           ))
         )}
       </div>
+
+      <ModalConfirmacion
+        abierto={Boolean(cuponAEliminar)}
+        titulo="Confirmar eliminación"
+        error={error}
+        mensaje={
+          cuponAEliminar
+            ? `¿Querés eliminar el cupón "${cuponAEliminar.codigo}"? Esta acción no se puede deshacer.`
+            : ''
+        }
+        onConfirmar={confirmarEliminar}
+        onCancelar={() => setCuponAEliminar(null)}
+        procesando={guardando}
+        textoConfirmar="Eliminar cupón"
+      />
     </section>
   )
 }

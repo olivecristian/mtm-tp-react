@@ -2,6 +2,7 @@ import { useEffect, useState, useContext } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { CartContext } from '../../context/CartContext'
 import { readProducto } from '../../services/productosService'
+import SpinnerCarga from '../../componentes/SpinnerCarga/SpinnerCarga'
 import styles from './ProductoDetalle.module.css'
 
 function ProductoDetalle() {
@@ -47,7 +48,7 @@ function ProductoDetalle() {
   }, [id])
 
   if (cargando) {
-    return <p>Cargando producto...</p>
+    return <SpinnerCarga mensaje="Cargando producto..." />
   }
 
   if (error || !producto) {

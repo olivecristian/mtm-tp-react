@@ -1,0 +1,84 @@
+.modal {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #d8cdbd;
+  border-radius: 12px;
+  background-color: #fffaf2;
+  color: #2f3a32;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 24%);
+}
+
+.modal::backdrop {
+  background-color: rgb(47 58 50 / 55%);
+}
+
+.titulo {
+  margin: 0 0 12px;
+  color: #263633;
+  font-size: 1.35rem;
+}
+
+.mensaje {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.error {
+  margin: 12px 0 0;
+  color: #a34d43;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.cancelar,
+.confirmar {
+  padding: 10px 18px;
+  border: 1px solid #466653;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelar {
+  background-color: transparent;
+  color: #466653;
+}
+
+.confirmar {
+  background-color: #466653;
+  color: white;
+}
+
+.confirmar:hover:not(:disabled) {
+  background-color: #385342;
+}
+
+.cancelar:hover:not(:disabled) {
+  background-color: #e8efe9;
+}
+
+.cancelar:focus-visible,
+.confirmar:focus-visible {
+  outline: 3px solid #466653;
+  outline-offset: 3px;
+}
+
+.cancelar:disabled,
+.confirmar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 22px;
+  }
+}
