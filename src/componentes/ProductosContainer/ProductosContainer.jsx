@@ -7,6 +7,8 @@ import {
 
 import ListaProductos from '../ListaProductos/ListaProductos'
 import styles from './ProductosContainer.module.css'
+import BotonPaginador from '../BotonPaginador/BotonPaginador'
+import { FiSearch } from 'react-icons/fi'
 
 const PRODUCTOS_POR_PAGINA = 4
 
@@ -98,23 +100,25 @@ function CatalogoPaginado() {
         className={styles.paginador}
         aria-label="Paginación de productos"
       >
-        <button
+        <BotonPaginador
+          type="button"
           onClick={anteriorPagina}
           disabled={pagina === 1 || cargando}
         >
           Anterior
-        </button>
+        </BotonPaginador>
 
         <span aria-live="polite">
           Página {pagina}
         </span>
 
-        <button
+        <BotonPaginador
+          type="button"
           onClick={siguientePagina}
           disabled={!hayMas || cargando || Boolean(error)}
         >
           Siguiente
-        </button>
+        </BotonPaginador>
       </nav>
     </>
   )
@@ -221,13 +225,20 @@ function ProductosContainer({
             Buscar productos
           </label>
 
-          <input
-            id="busqueda-productos"
-            type="search"
-            placeholder="Ej.: ansiedad, mindfulness..."
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-          />
+          <div className={styles.busquedaCampo}>
+            <FiSearch
+              className={styles.iconoBusqueda}
+              aria-hidden="true"
+            />
+
+            <input
+              id="busqueda-productos"
+              type="search"
+              placeholder="Ej.: ansiedad, mindfulness..."
+              value={busqueda}
+              onChange={(e) => setBusqueda(e.target.value)}
+            />
+          </div>
         </div>
 
         <div className={styles.campo}>

@@ -3,6 +3,12 @@ import { Link, useNavigate } from 'react-router-dom'
 import { CartContext } from '../../context/CartContext'
 import { useAuth } from '../../context/AuthContext'
 import styles from './Header.module.css'
+import {
+  FiShoppingCart,
+  FiUser,
+  FiLogIn,
+  FiLogOut,
+} from 'react-icons/fi'
 
 function Header() {
   const { cantidadTotal, vaciarCarrito } =
@@ -51,24 +57,32 @@ function Header() {
           </>
         )}
 
-        <Link to="/carrito">
+        <Link to="/carrito" className={styles.enlaceIcono}>
+          <FiShoppingCart aria-hidden="true" />
           Carrito: {cantidadTotal}
         </Link>
 
         {!loading && (
           user ? (
             <>
-              <Link to="/perfil">Mi perfil</Link>
+              <Link to="/perfil" className={styles.enlaceIcono}>
+                <FiUser aria-hidden="true" />
+                Mi perfil
+              </Link>
 
               <button
                 className={styles.botonSesion}
                 onClick={manejarLogout}
               >
+                <FiLogOut aria-hidden="true" />
                 Cerrar sesión
               </button>
             </>
           ) : (
-            <Link to="/login">Iniciar sesión</Link>
+            <Link to="/login" className={styles.enlaceIcono}>
+              <FiLogIn aria-hidden="true" />
+              Iniciar sesión
+            </Link>
           )
         )}
       </nav>

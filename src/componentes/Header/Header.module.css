@@ -40,6 +40,19 @@
   flex-wrap: wrap;
 }
 
+.enlaceIcono,
+.botonSesion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.enlaceIcono svg,
+.botonSesion svg {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 600px) {
   .header {
     padding: 20px 16px;

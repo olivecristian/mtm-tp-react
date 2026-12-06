@@ -88,3 +88,32 @@
   text-decoration: none;
   margin-top: 12px;
 }
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.filaSuperior {
+  margin-top: auto;
+  padding-top: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.imagen {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.botonComprar {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
