@@ -2,16 +2,16 @@ import styled from 'styled-components'
 
 const BotonPaginador = styled.button`
   padding: 12px 18px;
-  border: 1px solid #6f8f7a;
+  border: 1px solid #466653;
   border-radius: 8px;
-  background-color: #6f8f7a;
+  background-color: #466653;
   color: white;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background-color: #5f7d69;
+    background-color: #385342;
   }
 
   &:disabled {

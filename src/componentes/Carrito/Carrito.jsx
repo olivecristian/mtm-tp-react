@@ -76,6 +76,7 @@ function Carrito() {
             <div className={styles.contador}>
               <button
                 onClick={() => disminuirCantidad(item.id)}
+                aria-label={`Disminuir cantidad de ${item.nombre}`}
               >
                 -
               </button>
@@ -85,6 +86,7 @@ function Carrito() {
               <button
                 onClick={() => aumentarCantidad(item)}
                 disabled={item.cantidad >= item.stock}
+                aria-label={`Aumentar cantidad de ${item.nombre}`}
               >
                 +
               </button>

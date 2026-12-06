@@ -87,6 +87,7 @@ function ProductoDetalle() {
           <button
             onClick={() => disminuirCantidad(producto.id)}
             disabled={cantidad === 0}
+            aria-label="Disminuir cantidad"
           >
             -
           </button>
@@ -96,6 +97,7 @@ function ProductoDetalle() {
           <button
             onClick={() => aumentarCantidad(producto)}
             disabled={cantidad >= producto.stock}
+            aria-label="Aumentar cantidad"
           >
             +
           </button>

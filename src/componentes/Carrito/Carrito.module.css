@@ -107,19 +107,19 @@
 }
 
 .botonPrincipal {
-  background-color: #6f8f7a;
+  background-color: #466653;
   color: white;
-  border: 1px solid #6f8f7a;
+  border: 1px solid #466653;
 }
 
 .botonPrincipal:hover {
-  background-color: #5f7d69;
+  background-color: #385342;
 }
 
 .botonSecundario {
   background-color: transparent;
-  color: #5f7d69;
-  border: 1px solid #6f8f7a;
+  color: #466653;
+  border: 1px solid #466653;
 }
 
 .botonSecundario:hover {

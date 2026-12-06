@@ -99,7 +99,7 @@
   border: none;
   border-radius: 8px;
 
-  background-color: #6f8f7a;
+  background-color: #466653;
   color: white;
 
   font-weight: 600;
@@ -109,7 +109,7 @@
 }
 
 .botonComprar:hover {
-  background-color: #5f7d69;
+  background-color: #385342;
 }
 
 @media (max-width: 768px) {

@@ -15,78 +15,83 @@ import ProtectedRoute from './componentes/ProtectedRoute/ProtectedRoute'
 import Perfil from './paginas/Perfil/Perfil'
 import AccesoDenegado from './paginas/AccesoDenegado/AccesoDenegado'
 import GestionCupones from './componentes/GestionCupones/GestionCupones'
+import Seo from './componentes/Seo/Seo'
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Inicio />} />
-        <Route path="/profesionales" element={<Profesionales />} />
-        <Route path="/recursos" element={<Recursos />} />
-        <Route
-          path="/carrito"
-          element={
-            <ProtectedRoute>
-              <Carrito />
-            </ProtectedRoute>
-          }
-        />
+    <>
+      <Seo />
+      
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Inicio />} />
+          <Route path="/profesionales" element={<Profesionales />} />
+          <Route path="/recursos" element={<Recursos />} />
+          <Route
+            path="/carrito"
+            element={
+              <ProtectedRoute>
+                <Carrito />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route
-          path="/gestion"
-          element={
-            <ProtectedRoute rolesPermitidos={['admin']}>
-              <AgregarProducto />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/gestion"
+            element={
+              <ProtectedRoute rolesPermitidos={['admin']}>
+                <AgregarProducto />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route
-          path="/admin/cupones"
-          element={
-            <ProtectedRoute rolesPermitidos={['admin']}>
-              <GestionCupones />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/admin/cupones"
+            element={
+              <ProtectedRoute rolesPermitidos={['admin']}>
+                <GestionCupones />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route
-          path="/profesional/:id"
-          element={<ProfesionalDetalle />}
-        />
+          <Route
+            path="/profesional/:id"
+            element={<ProfesionalDetalle />}
+          />
 
-        <Route
-          path="/producto/:id"
-          element={<ProductoDetalle />}
-        />
+          <Route
+            path="/producto/:id"
+            element={<ProductoDetalle />}
+          />
 
-        <Route
-          path="/login"
-          element={<FormularioAuth key="login" />}
-        />
+          <Route
+            path="/login"
+            element={<FormularioAuth key="login" />}
+          />
 
-        <Route
-          path="/registro"
-          element={
-            <FormularioAuth key="registro" registro={true} />
-          }
-        />
+          <Route
+            path="/registro"
+            element={
+              <FormularioAuth key="registro" registro={true} />
+            }
+          />
 
-        <Route
-          path="/acceso-denegado"
-          element={<AccesoDenegado />}
-        />
+          <Route
+            path="/acceso-denegado"
+            element={<AccesoDenegado />}
+          />
 
-        <Route
-          path="/perfil"
-          element={
-            <ProtectedRoute>
-              <Perfil />
-            </ProtectedRoute>
-          }
-        />
-      </Route>
-    </Routes>
+          <Route
+            path="/perfil"
+            element={
+              <ProtectedRoute>
+                <Perfil />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
+      </Routes>
+    </>
   )
 }
 

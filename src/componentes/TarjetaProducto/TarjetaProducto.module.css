@@ -53,7 +53,7 @@
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
-  background-color: #6f8f7a;
+  background-color: #466653;
   color: white;
   font-weight: 600;
   cursor: pointer;
@@ -61,7 +61,7 @@
 }
 
 .botonComprar:hover {
-  background-color: #5f7d69;
+  background-color: #385342;
 }
 
 .botonDetalle {
@@ -69,7 +69,7 @@
   padding: 8px 14px;
   border: 1px solid #6f8f7a;
   background-color: transparent;
-  color: #5f7d69;
+  color: #466653;
   border-radius: 8px;
   font-weight: 600;
   text-align: center;

@@ -19,3 +19,12 @@ img {
   max-width: 100%;
   display: block;
 }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #466653;
+  outline-offset: 3px;
+}

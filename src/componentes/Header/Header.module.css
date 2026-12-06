@@ -1,5 +1,5 @@
 .header {
-  background-color: #6f8f7a;
+  background-color: #466653;
   color: white;
   padding: 24px;
   text-align: center;
@@ -51,6 +51,13 @@
 .botonSesion svg {
   font-size: 18px;
   flex-shrink: 0;
+}
+
+.nav a:focus-visible,
+.botonSesion:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 @media (max-width: 600px) {

@@ -45,6 +45,7 @@ function TarjetaProducto({
           <button
             onClick={() => disminuirCantidad(id)}
             disabled={cantidad === 0}
+            aria-label="Disminuir cantidad"
           >
             -
           </button>
@@ -54,6 +55,7 @@ function TarjetaProducto({
           <button
             onClick={() => aumentarCantidad(producto)}
             disabled={cantidad >= stock}
+            aria-label="Aumentar cantidad"
           >
             +
           </button>

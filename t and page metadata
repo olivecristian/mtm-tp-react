@@ -1,0 +1,28 @@
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/App.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/index.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main.jsx', LF will be replaced by CRLF the next time Git touches it
+ index.html                                         |  15 [32m++[m[31m-[m
+ package-lock.json                                  |  19 [32m+++[m
+ package.json                                       |   1 [32m+[m
+ src/App.jsx                                        | 127 [32m+++++++++++[m[31m----------[m
+ src/componentes/BotonPaginador/BotonPaginador.jsx  |   6 [32m+[m[31m-[m
+ src/componentes/Carrito/Carrito.jsx                |   2 [32m+[m
+ src/componentes/Carrito/Carrito.module.css         |  10 [32m+[m[31m-[m
+ .../FormularioAuth/FormularioAuth.module.css       |   2 [32m+[m[31m-[m
+ .../FormularioProducto.module.css                  |   4 [32m+[m[31m-[m
+ .../GestionCupones/GestionCupones.module.css       |   4 [32m+[m[31m-[m
+ src/componentes/Header/Header.jsx                  |   5 [32m+[m[31m-[m
+ src/componentes/Header/Header.module.css           |   9 [32m+[m[31m-[m
+ .../ListadoProductos/ListadoProductos.module.css   |   2 [32m+[m[31m-[m
+ .../ProductosContainer.module.css                  |  11 [32m+[m[31m-[m
+ .../TarjetaProducto/TarjetaProducto.jsx            |   2 [32m+[m
+ .../TarjetaProducto/TarjetaProducto.module.css     |   6 [32m+[m[31m-[m
+ .../TarjetaProfesional.module.css                  |   4 [32m+[m[31m-[m
+ src/index.css                                      |   9 [32m++[m
+ src/main.jsx                                       |  17 [32m+[m[31m--[m
+ src/paginas/ProductoDetalle/ProductoDetalle.jsx    |   2 [32m+[m
+ .../ProductoDetalle/ProductoDetalle.module.css     |   4 [32m+[m[31m-[m
+ 21 files changed, 158 insertions(+), 103 deletions(-)

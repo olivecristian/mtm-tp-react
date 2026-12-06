@@ -36,7 +36,10 @@ function Header() {
         de una manera más flexible.
       </p>
 
-      <nav className={styles.nav}>
+      <nav
+        className={styles.nav}
+        aria-label="Navegación principal"
+      >
         <Link to="/">Inicio</Link>
 
         <Link to="/profesionales">
